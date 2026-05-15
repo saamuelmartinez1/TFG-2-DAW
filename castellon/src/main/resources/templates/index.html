@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ReBoot Castellón - Tienda de productos informáticos reacondicionados para estudiantes de la UJI">
+    <title>ReBoot Castellón - Productos Reacondicionados</title>
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/Css/styles.css}">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<header>
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+</header>
+
+<main>
+    <section class="py-5 bg-light" aria-labelledby="titulo-principal">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-6 hero-content">
+                    <h1 id="titulo-principal" class="font-serif display-5 mb-4">
+                        Equipos informaticos reacondicionados para los estudiantes de la UJI
+                    </h1>
+                    <p class="lead text-muted mb-4">
+                        Equipos informáticos reacondicionados de calidad, garantizados y a los mejores precios.
+                    </p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a th:href="@{/#categorias}" class="btn btn-dark btn-lg">Explorar catálogo</a>
+                        <a href="/oauth2/authorization/google" id="hero-btn-login"
+                           class="btn btn-outline-dark btn-lg d-inline-flex align-items-center gap-2">
+                            <img src="https://developers.google.com/identity/images/g-logo.png"
+                                 alt="" width="20" height="20" aria-hidden="true" decoding="async">
+                            <span>Iniciar sesión con Google</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <img th:src="@{/Img/logo-reboot.jpg}" alt="Logotipo de ReBoot Castellón"
+                         class="img-fluid mb-3" style="max-width: 250px;"
+                         fetchpriority="high" decoding="async">
+                    <img th:src="@{/Img/logo-uji.jpg}" alt="Logotipo de la Universitat Jaume I"
+                         class="img-fluid" style="max-width: 200px;" decoding="async">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="categorias" class="py-5" aria-labelledby="titulo-categorias">
+        <div class="container">
+            <h2 id="titulo-categorias" class="font-serif text-center mb-5">Categorías</h2>
+            <div class="row g-4">
+                <article class="col-sm-6 col-lg-3">
+                    <a th:href="@{/proyectores}" class="text-decoration-none text-dark">
+                        <div class="card h-100 border-0 shadow-sm hover-lift">
+                            <img th:src="@{/Img/proyector.jpg}"
+                                 alt="Categoría de proyectores reacondicionados"
+                                 class="card-img-top object-fit-cover" style="height: 200px;"
+                                 loading="lazy" decoding="async">
+                            <div class="card-body text-center">
+                                <h3 class="card-title h5 fw-bold mb-0">Proyectores</h3>
+                            </div>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="col-sm-6 col-lg-3">
+                    <a th:href="@{/perifericos}" class="text-decoration-none text-dark">
+                        <div class="card h-100 border-0 shadow-sm hover-lift">
+                            <img th:src="@{/Img/perifericos.jpg}"
+                                 alt="Categoría de periféricos reacondicionados"
+                                 class="card-img-top object-fit-cover" style="height: 200px;"
+                                 loading="lazy" decoding="async">
+                            <div class="card-body text-center">
+                                <h3 class="card-title h5 fw-bold mb-0">Periféricos</h3>
+                            </div>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="col-sm-6 col-lg-3">
+                    <a th:href="@{/pantallas}" class="text-decoration-none text-dark">
+                        <div class="card h-100 border-0 shadow-sm hover-lift">
+                            <img th:src="@{/Img/pantalla.jpg}"
+                                 alt="Categoría de pantallas y monitores reacondicionados"
+                                 class="card-img-top object-fit-cover" style="height: 200px;"
+                                 loading="lazy" decoding="async">
+                            <div class="card-body text-center">
+                                <h3 class="card-title h5 fw-bold mb-0">Pantallas</h3>
+                            </div>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="col-sm-6 col-lg-3">
+                    <a th:href="@{/hardware}" class="text-decoration-none text-dark">
+                        <div class="card h-100 border-0 shadow-sm hover-lift">
+                            <img th:src="@{/Img/hardware.jpg}"
+                                 alt="Categoría de componentes de hardware reacondicionados"
+                                 class="card-img-top object-fit-cover" style="height: 200px;"
+                                 loading="lazy" decoding="async">
+                            <div class="card-body text-center">
+                                <h3 class="card-title h5 fw-bold mb-0">Hardware</h3>
+                            </div>
+                        </div>
+                    </a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-light" aria-labelledby="titulo-descuento">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-6">
+                    <h2 id="titulo-descuento" class="font-serif h3 mb-3">
+                        Descuento por registro en tu primera compra
+                    </h2>
+                    <p class="lead text-muted mb-0">
+                        Obtén un <strong>5%</strong> de descuento verificando tu cuenta de Gmail.
+                    </p>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <h3 class="font-serif h4 mb-3">ReBoot Castellón</h3>
+                    <img th:src="@{/Img/logo-uji.jpg}" alt="Logotipo de la Universitat Jaume I"
+                         class="img-fluid" style="max-width: 150px;"
+                         loading="lazy" decoding="async">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5" aria-labelledby="titulo-testimonios">
+        <div class="container">
+            <h2 id="titulo-testimonios" class="font-serif text-center mb-5">
+                Nuestros clientes confían en nosotros
+            </h2>
+            <div class="row g-4 justify-content-center">
+                <article class="col-md-6 col-lg-5">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <img th:src="@{/Img/cliente1.jpg}" alt="Foto de Lucas Martín"
+                                 class="rounded-circle mb-3 object-fit-cover"
+                                 width="80" height="80"
+                                 loading="lazy" decoding="async">
+                            <h3 class="card-title h5">Lucas Martín</h3>
+                            <p class="text-muted small mb-2">Cliente verificado</p>
+                            <p class="mb-2" aria-label="Valoración: 4.5 sobre 5 estrellas">
+                                <span class="text-warning" aria-hidden="true">★★★★☆</span>
+                                <span class="text-dark fw-bold ms-1">4.5</span>
+                            </p>
+                            <p class="card-text text-muted mb-0">
+                                Productos de muy buena calidad-precio. Volvería a comprar sin duda.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="col-md-6 col-lg-5">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <img th:src="@{/Img/cliente2.jpg}" alt="Foto de Roberto Pérez"
+                                 class="rounded-circle mb-3 object-fit-cover"
+                                 width="80" height="80"
+                                 loading="lazy" decoding="async">
+                            <h3 class="card-title h5">Roberto Pérez</h3>
+                            <p class="text-muted small mb-2">Cliente verificado</p>
+                            <p class="mb-2" aria-label="Valoración: 4.5 sobre 5 estrellas">
+                                <span class="text-warning" aria-hidden="true">★★★★☆</span>
+                                <span class="text-dark fw-bold ms-1">4.5</span>
+                            </p>
+                            <p class="card-text text-muted mb-0">
+                                Excelente trato y envío rápido. Todo llegó perfecto y con gran calidad.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<script th:src="@{/Js/carrito.js}"></script>
+<script>
+    fetch('/user/info')
+        .then(res => res.ok ? res.json() : null)
+        .then(user => {
+            if (!user) return;
+            document.getElementById('btn-login')?.classList.add('d-none');
+            document.getElementById('hero-btn-login')?.classList.add('d-none');
+            const userInfo = document.getElementById('user-info');
+            if (userInfo) {
+                userInfo.classList.remove('d-none');
+                userInfo.classList.add('d-flex');
+            }
+            const userFoto = document.getElementById('user-foto');
+            const userNombre = document.getElementById('user-nombre');
+            if (userFoto) userFoto.src = user.picture || '';
+            if (userNombre) userNombre.textContent = user.name || '';
+        })
+        .catch(() => {});
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm" aria-label="Navegación principal">
+    <div class="container">
+        <a class="navbar-brand fw-bold lh-sm" th:href="@{/}">
+            <span class="font-serif d-block">ReBoot</span>
+            <span class="fs-6">Castellón</span>
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false"
+                aria-label="Abrir menú de navegación">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" th:href="@{/}">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/#categorias}">Productos</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Contacto</a></li>
+            </ul>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+            <a th:href="@{/carrito}" class="nav-link position-relative" aria-label="Ver carrito de compra">
+                Carro (<span id="contador-carrito" aria-live="polite">0</span>)
+            </a>
+
+            <a id="btn-login" href="/oauth2/authorization/google" class="btn btn-dark btn-sm">
+                Iniciar sesión
+            </a>
+
+            <div id="user-info" class="d-none align-items-center gap-2">
+                <img id="user-foto" src="" alt="Foto de perfil del usuario"
+                     class="rounded-circle" width="32" height="32"
+                     style="object-fit:cover;" decoding="async">
+                <span id="user-nombre" class="small fw-bold"></span>
+                <a href="/logout" class="btn btn-outline-dark btn-sm">Salir</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+<script th:src="@{/Js/carrito.js}" defer></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        fetch('/user/info')
+            .then(r => r.ok ? r.json() : null)
+            .then(user => {
+                if (!user) return;
+                document.getElementById('btn-login')?.classList.add('d-none');
+                const info = document.getElementById('user-info');
+                if (info) {
+                    info.classList.remove('d-none');
+                    info.classList.add('d-flex');
+                }
+                const foto = document.getElementById('user-foto');
+                const nombre = document.getElementById('user-nombre');
+                if (foto) foto.src = user.picture || '';
+                if (nombre) nombre.textContent = user.name || '';
+            })
+            .catch(() => {});
+    });
+</script>
+
+</body>
+</html>
